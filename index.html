@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iPAS 淨零碳規劃管理師 題庫總複習</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: 考前總複習用的工具，安靜、專注、像一本批改過的試卷本（與AI應用規劃師題庫同一套樣式）。
+IDEA: 老師用紅筆批改過的考卷——白紙、墨色題目、紅筆標答案與重點。
+PICTURE: 工具本身：上方是評鑑主題覆蓋表（可點選篩選），下方是一張張題目卡。
+COLOUR and TYPE: 紙白 / 墨藍 #1b2a41 / 紅筆 #c8322b；夜間深墨底。Noto Serif TC 標題、Noto Sans TC 內文。
+LAYOUT: 頂部標題、級別切換與統計，科目分頁，主題表，篩選列，題目清單與分頁；600px 以下單欄。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f5f0,#13161b);--paper:light-dark(#ffffff,#1b1f26);--ink:light-dark(#1b2a41,#e6e9ef);
+--mute:light-dark(#5d6878,#9aa3b2);--line:light-dark(#e3dfd6,#2c323c);--red:light-dark(#c8322b,#ff6b5f);
+--redbg:light-dark(#fbeceb,#3a1f1e);--ok:light-dark(#1f7a4d,#5fd39a);--okbg:light-dark(#e7f4ec,#173327);
+--bar:light-dark(#1b2a41,#8fa6c9);--chip:light-dark(#efece5,#242a33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,14px)}
+header{padding:28px 0 8px}
+h1{font:700 clamp(26px,4.4vw,40px)/1.1 "Noto Serif TC",serif;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mute);margin:0;font-size:15px}
+.levels{display:inline-flex;margin:10px 0 6px;border:1.5px solid var(--red);border-radius:999px;overflow:hidden}
+.lv{font:inherit;font-weight:700;border:0;background:transparent;color:var(--red);padding:8px 22px;cursor:pointer;min-height:44px}
+.lv[aria-pressed=true]{background:var(--red);color:#fff}
+.tabs{display:flex;gap:8px;margin:18px 0 14px;flex-wrap:wrap}
+.tab{font:inherit;font-weight:700;border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:9px 18px;border-radius:999px;cursor:pointer;min-height:44px}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.tab small{font-weight:400;opacity:.75;margin-left:4px}
+.topics{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.topics h2{font-size:15px;margin:0 0 8px;color:var(--mute);font-weight:500}
+.trow{display:grid;grid-template-columns:minmax(0,26em) minmax(0,1fr) 9em;gap:10px;align-items:center;width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:6px;border-radius:8px;cursor:pointer;min-height:40px}
+.trow:hover{background:var(--chip)}.trow[aria-pressed=true]{background:var(--redbg)}
+.trow .nm{font-size:14px;line-height:1.35}
+.track{height:10px;background:var(--chip);border-radius:5px;overflow:hidden;display:flex}
+.track i{display:block;height:100%;background:var(--bar)}.track b{display:block;height:100%;background:var(--red)}
+.trow .ct{font-size:13px;color:var(--mute);text-align:right;white-space:nowrap}
+.legend{font-size:13px;color:var(--mute);margin-top:8px;display:flex;gap:14px;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--bar)}
+.legend span.r::before{background:var(--red)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 8px}
+select,input[type=search]{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px}
+input[type=search]{flex:1 1 220px}select{max-width:100%}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer;min-height:40px}
+.chip[aria-pressed=true]{border-color:var(--red);color:var(--red);background:var(--redbg)}
+:focus-visible{outline:2.5px solid var(--red);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-4px 0 12px}
+.tools button,.tools label{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;min-height:36px;display:inline-flex;align-items:center}
+.tools input{display:none}
+.sync{font-size:13px;color:var(--mute);margin-right:auto}
+.sync.ok::before{content:"● ";color:var(--ok)}.sync.warn::before{content:"● ";color:var(--red)}
+.status{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:6px 0 10px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:13px;color:var(--mute);align-items:center;margin-bottom:6px}
+.tag{background:var(--chip);border-radius:6px;padding:1px 8px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.tag.hot{background:var(--redbg);color:var(--red);font-weight:500}
+.tag.img{border:1px dashed var(--red);color:var(--red);background:transparent}
+.tag.off{border:1px solid var(--ok);color:var(--ok);background:transparent}
+.tag.multi{background:var(--ink);color:var(--paper);font-weight:500}
+.star{margin-left:auto;font:inherit;font-size:20px;line-height:1;border:0;background:none;color:var(--mute);cursor:pointer;min-width:44px;min-height:36px}
+.star[aria-pressed=true]{color:var(--red)}
+.grp{white-space:pre-wrap;font-size:15px;background:var(--chip);border-radius:8px;padding:10px 12px;margin:4px 0 10px}
+.grp summary{cursor:pointer;font-weight:700;color:var(--mute);white-space:normal}
+.q{white-space:pre-wrap;margin:2px 0 10px;font-weight:500}
+.opts{display:grid;gap:6px}
+.opt{display:grid;grid-template-columns:2em minmax(0,1fr);text-align:left;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;min-height:44px}
+.opt b{color:var(--mute)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok b{color:var(--ok)}
+.opt.no{border-color:var(--red);background:var(--redbg)}.opt.no b{color:var(--red)}
+.opt.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);background:var(--chip)}.opt.sel b{color:var(--ink)}
+.foot{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:10px;font-size:14px}
+.ans{color:var(--red);font-weight:700}
+.picked{color:var(--ink);font-weight:700}.qno{color:var(--red);font-weight:700}
+.reveal{font:inherit;font-size:14px;border:0;background:none;color:var(--red);text-decoration:underline;cursor:pointer;padding:6px 0;min-height:36px}
+.note{color:var(--mute);font-size:13px;margin-top:4px}
+.exp{margin-top:10px;padding:10px 12px;border-left:3px solid var(--red);background:var(--redbg);border-radius:0 8px 8px 0;font-size:15px;white-space:pre-wrap}.exp b{display:block;font-size:13px;color:var(--red);margin-bottom:2px}
+.qimg{display:block;max-width:100%;height:auto;margin:6px 0 10px;border-radius:6px;background:#fff;border:1px solid var(--line)}
+a{color:var(--red)}
+.pager{display:flex;gap:8px;justify-content:center;align-items:center;margin:18px 0 12px;flex-wrap:wrap}
+.pager button{font:inherit;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:8px 16px;cursor:pointer;min-height:44px}
+.pager button:disabled{opacity:.4;cursor:default}
+#pg{font-size:14px;color:var(--mute)}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+footer{font-size:13px;color:var(--mute);padding:16px 0 40px}
+.dock{position:sticky;bottom:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--line);margin-top:8px}
+.dockin{max-width:1040px;margin:0 auto;padding:10px max(4vw,14px);display:flex;gap:12px;align-items:center}
+.dl{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:14px}
+.pb{flex:1 1 120px;height:8px;border-radius:4px;background:var(--chip);overflow:hidden;min-width:80px}.pb i{display:block;height:100%;background:var(--red);transition:width .2s}
+#res{width:100%;color:var(--red);font-weight:700}#res:empty{display:none}
+.sbtn{font:inherit;font-weight:700;border:0;background:var(--red);color:#fff;border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer;white-space:nowrap}.sbtn:disabled{opacity:.45;cursor:default}
+.totop{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:20px;cursor:pointer}
+@media(max-width:600px){.dockin{gap:8px}.sbtn{padding:10px 14px}.trow{grid-template-columns:minmax(0,1fr) 8em}.trow .track{grid-column:1/-1;order:3}.card{padding:14px}}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>iPAS 淨零碳規劃管理師 題庫總複習</h1>
+<div class="levels" role="group" aria-label="級別"><button class="lv" data-lv="初級" aria-pressed="true">初級</button><button class="lv" data-lv="中級" aria-pressed="false">中級</button></div>
+<p class="sub" id="sub">載入題庫中…</p>
+</header>
+<div class="tabs" id="tabs"></div>
+<section class="topics" aria-label="評鑑主題">
+<h2>評鑑主題（點選篩選，再點一次取消）</h2>
+<div id="topics"></div>
+<div class="legend"><span>題數</span><span class="r">其中重複出現的題目</span></div>
+</section>
+<div class="filters">
+<input type="search" id="q" placeholder="搜尋題目、選項或詳解，例如 CBAM、範疇三、碳足跡、CPP">
+<select id="src" aria-label="來源"><option value="">全部來源</option><option value="official">官方公告試題（已比對官方答案）</option><option value="sample">官方參考樣題</option><option value="other">網友整理題</option></select>
+<select id="paper" aria-label="試卷"></select>
+</div>
+<div class="filters">
+<button class="chip" id="fHot" aria-pressed="false">只看重複出現</button>
+<button class="chip" id="fMul" aria-pressed="false">只看複選題</button>
+<button class="chip" id="fStar" aria-pressed="false">只看已標記 ★</button>
+<button class="chip" id="fWrong" aria-pressed="false">只看答錯過</button>
+<button class="chip" id="fNew" aria-pressed="false">只看沒做過</button>
+<button class="chip" id="fShow" aria-pressed="false">直接顯示答案</button>
+<button class="chip" id="fShuf" aria-pressed="false">隨機順序</button>
+</div>
+<div class="status"><span id="count"></span><span id="score"></span></div>
+<div class="tools"><span class="sync" id="sync" role="status" aria-live="polite">載入進度中…</span><button id="exp" type="button">複製進度</button><label>匯入進度<input type="file" id="imp" accept="application/json,.json,.txt"></label><button id="clrv" type="button">清除本頁作答</button></div>
+<div id="list"></div>
+<div class="pager"><button id="prev">上一頁</button><span id="pg"></span><button id="next">下一頁</button></div>
+<footer>本頁為個人讀書用整理。官方公告試題（115年第1～3次初級、第1～2次中級，共500題）的答案已逐題對照iPAS官網「歷屆考題」PDF（<a href="https://ipd.nat.gov.tw/ipas/certification/NZ/learning-resources">ipd.nat.gov.tw</a>），阿摩上的400題與官方答案完全一致；115年第3次初級阿摩尚未收錄，題目直接取自官方PDF，附圖也截自官方PDF。其餘模擬題答案來自阿摩網友。詳解標示「學習指引詳解」者取自官網學習指引（已套用中級勘誤表），其餘詳解為整理者撰寫，僅供參考。評鑑主題依官方評鑑內容編號，以關鍵字自動分類，可能有誤；重複出現依題幹與選項相似度判定。作答與標記自動儲存在你目前使用的瀏覽器（不會上傳）；要換裝置時，用「複製進度」存成文字，再到新裝置用「匯入進度」。</footer>
+</div>
+<div class="dock"><div class="dockin"><div class="dl"><b id="prog"></b><span class="pb"><i id="pbar"></i></span><span id="res"></span></div><button id="submit" class="sbtn">提交本頁</button><button class="totop" id="top" aria-label="回到頂端">↑</button></div></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let Q=[],lv='初級',sj='',tp='',page=0,R=[],order=null,st={ans:{},sub:{},star:{}},docRef=null,saveT=null,lastScore='';
+const F={fHot:false,fMul:false,fStar:false,fWrong:false,fNew:false,fShow:false,fShuf:false};
+const PER=50,LS='ipas-netzero',SJN={'初級':{'科目一':'淨零碳規劃管理基礎概論','科目二':'淨零碳盤查規範與程序概要'},'中級':{'科目一':'節能減碳技術實務','科目二':'碳管理制度實務'}};
+const SRCN={official:'官方公告',sample:'官方樣題',other:'網友整理'};
+const OFF='https://www.ipas.org.tw/api/proxy/uploads/certification_resource/ca7c798fe06a4ec8a97d5b72cd741963/';
+const isSub=x=>!!st.sub[x.k],isWrong=x=>isSub(x)&&st.ans[x.k]!==x.a;
+function sync(cls,t){const e=$('#sync');e.className='sync '+cls;e.textContent=t}
+function norm(){st.ans=st.ans||{};st.star=st.star||{};st.sub=st.sub||{}}
+function loadLocal(){try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s)st=s}catch(e){}norm()}
+function save(){
+  try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}
+  if(!docRef){sync('ok','已儲存到這台裝置 '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}));return}
+  sync('','儲存中…');clearTimeout(saveT);
+  saveT=setTimeout(async()=>{try{await docRef.set({ans:st.ans,sub:st.sub,star:st.star,t:Date.now()});sync('ok','已自動存到雲端 '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}))}catch(e){sync('warn','雲端儲存失敗，已暫存在本機')}},700);
+}
+async function initDb(){
+  const to=setTimeout(()=>{if(!docRef)sync('warn','未連上雲端，進度暫存在這台裝置')},10000);
+  try{
+    if(!window.claude||!claude.use){clearTimeout(to);sync('ok','作答進度自動儲存在這台裝置的瀏覽器，可用「複製進度／匯入進度」換裝置');return}
+    const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(!d||!u){clearTimeout(to);sync('warn','未登入，進度暫存在這台裝置');return}
+    docRef=d.collection('data/users/'+(await u.id())).doc('progress');
+    const snap=await docRef.get();clearTimeout(to);
+    const r=snap&&(typeof snap.data==='function'?snap.data():snap);
+    if(r){st.ans=Object.assign({},r.ans||{},st.ans);st.sub=Object.assign({},r.sub||{},st.sub);st.star=Object.assign({},r.star||{},st.star)}
+    sync('ok','雲端存檔已連線，作答與標記會自動儲存、跨裝置同步');render(true);
+  }catch(e){clearTimeout(to);sync('warn','雲端存檔無法使用，進度暫存在本機')}
+}
+const inLv=()=>Q.filter(x=>x.lv===lv);
+function base(){return inLv().filter(x=>!sj||x.sj===sj)}
+function filtered(){
+  const s=$('#q').value.trim().toLowerCase(),src=$('#src').value,pp=$('#paper').value;
+  let r=base().filter(x=>(!tp||x.tp===tp)&&(!src||x.src===src)&&(!pp||x.pid===pp)&&(!s||((x.g||'')+' '+x.q+' '+x.o.join(' ')+' '+(x.ex||'')).toLowerCase().includes(s))
+    &&(!F.fHot||x.dup)&&(!F.fMul||x.m)&&(!F.fStar||st.star[x.k])&&(!F.fWrong||isWrong(x))&&(!F.fNew||!st.ans[x.k]));
+  if(F.fShuf){if(!order){order={};Q.forEach(x=>order[x.k]=Math.random())}r=r.slice().sort((a,b)=>order[a.k]-order[b.k])}
+  return r;
+}
+function renderHead(){
+  document.querySelectorAll('.lv').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===lv));
+  const L=inLv(),d=L.filter(isSub),r=d.filter(x=>!isWrong(x));
+  $('#sub').textContent=`${lv}共${L.length}題（官方公告${L.filter(x=>x.src==='official').length}題）｜已提交${d.length}題，答對率${d.length?Math.round(r.length/d.length*100):0}%`;
+  const sjs=Object.keys(SJN[lv]);
+  $('#tabs').innerHTML=[['','全部科目',L.length],...sjs.map(k=>[k,k+' '+SJN[lv][k],L.filter(x=>x.sj===k).length])].map(([k,n,c])=>`<button class="tab" data-sj="${k}" aria-pressed="${sj===k}">${esc(n)}<small>${c}</small></button>`).join('');
+  const B=base(),tps=[...new Set(B.map(x=>x.tp))].sort((a,b)=>a.localeCompare(b));
+  const mx=Math.max(1,...tps.map(t=>B.filter(x=>x.tp===t).length));
+  $('#topics').innerHTML=tps.map(t=>{const A=B.filter(x=>x.tp===t),h=A.filter(x=>x.dup).length,dn=A.filter(isSub).length;
+    return `<button class="trow" data-tp="${esc(t)}" aria-pressed="${tp===t}"><span class="nm">${esc(t)}</span><span class="track"><i style="width:${(A.length-h)/mx*100}%"></i><b style="width:${h/mx*100}%"></b></span><span class="ct">${A.length}題・做過${dn}</span></button>`}).join('');
+  const ps=[...new Map(B.map(x=>[x.pid,x.pt])).entries()],cur=$('#paper').value;
+  $('#paper').innerHTML='<option value="">全部試卷</option>'+ps.map(([id,t])=>`<option value="${esc(id)}" ${id===cur?'selected':''}>${esc(t)}</option>`).join('');
+}
+function card(x){
+  const a=st.ans[x.k]||'',g=isSub(x),show=g||F.fShow||x.rev;
+  const opts=x.o.map((t,j)=>{const L='ABCDE'[j];let c='';
+    if(show&&x.a.includes(L))c='ok';else if(g&&a.includes(L))c='no';else if(a.includes(L))c='sel';
+    return `<button class="opt ${c}" data-k="${x.k}" data-o="${L}" ${g?'aria-disabled="true"':''}><b>${L}</b><span>${esc(t)}</span></button>`}).join('');
+  let foot='';
+  if(g)foot=`<span class="ans">${a===x.a?'✓ 答對':'✗ 答錯，你選 '+esc(a)}</span>正確答案：<span class="ans">${esc(x.a)}</span><button class="reveal" data-clr="${x.k}">重做</button>`;
+  else if(show)foot=`正確答案：<span class="ans">${esc(x.a)}</span>${a?`<span>（你選 ${esc(a)}，尚未提交）</span>`:''}`;
+  else foot=`${a?`<span class="picked">已選 ${esc(a)}</span>`:''}<button class="reveal" data-rev="${x.k}">看答案</button>`;
+  const grp=x.g?`<details class="grp" open><summary>題組情境</summary>${esc(x.g)}</details>`:'';
+  return `<article class="card" data-card="${x.k}"><div class="meta"><span class="tag">${esc(x.sj)}</span><span class="tag">${esc(x.tp)}</span><span class="tag ${x.src==='official'?'off':''}">${esc(x.pt)} 第${x.n}題</span>${x.m?'<span class="tag multi">複選</span>':''}${x.dup?`<span class="tag hot">重複出現 ×${x.dup}</span>`:''}${x.img?'<span class="tag img">附原題圖（官方PDF）</span>':''}<button class="star" data-star="${x.k}" aria-pressed="${!!st.star[x.k]}" aria-label="標記">${st.star[x.k]?'★':'☆'}</button></div>
+  ${grp}<div class="q"><span class="qno">${R.indexOf(x)+1}.</span> ${esc(x.q)}</div>${(x.img||[]).map(s=>`<img class="qimg" src="${esc(s)}" alt="原題附圖" loading="lazy">`).join('')}
+  <div class="opts">${opts}</div><div class="foot">${foot}${x.ym?`<a href="https://yamol.tw/exam/${esc(x.pid)}" target="_blank" rel="noopener">阿摩原試卷</a>`:''}${x.file?`<a href="${OFF}${encodeURIComponent(x.file)}" target="_blank" rel="noopener">官方PDF</a>`:''}</div>
+  ${show&&x.ex?`<div class="exp"><b>${esc(x.exs||'詳解')}</b>${esc(x.ex)}</div>`:''}
+  ${show&&x.src!=='official'?'<div class="note">答案來自阿摩網友，未經官方比對</div>':''}</article>`;
+}
+const cur=()=>R.slice(page*PER,page*PER+PER);
+function bar(){
+  const C=cur(),n=C.length,a=C.filter(x=>st.ans[x.k]).length,p=C.filter(x=>st.ans[x.k]&&!isSub(x)).length,allSub=n&&C.every(isSub);
+  $('#prog').textContent=`本頁已作答 ${a} / ${n} 題`;
+  $('#submit').disabled=!p;$('#submit').textContent=p?`提交本頁（${p}題）`:(allSub?'本頁已全部提交':'提交本頁');
+  $('#res').textContent=lastScore;
+  $('#pbar').style.width=(n?a/n*100:0)+'%';
+}
+function stat(){
+  const pages=Math.max(1,Math.ceil(R.length/PER));
+  $('#count').textContent=`符合條件 ${R.length} 題`;
+  const d=cur().filter(isSub),ok=d.filter(x=>!isWrong(x));
+  $('#score').textContent=d.length?`本頁已提交 ${d.length} 題，答對 ${ok.length} 題`:'選好答案後按下方「提交本頁」看成績';
+  $('#pg').textContent=`第 ${page+1} / ${pages} 頁（每頁${PER}題）`;$('#prev').disabled=page===0;$('#next').disabled=page>=pages-1;
+  bar();
+}
+function render(keep){
+  renderHead();R=filtered();const pages=Math.max(1,Math.ceil(R.length/PER));if(!keep)page=0;if(page>=pages)page=pages-1;
+  if(!keep)lastScore='';
+  $('#list').innerHTML=cur().length?cur().map(card).join(''):'<p class="empty">沒有符合條件的題目，試著取消一些篩選。</p>';
+  stat();
+}
+const byK=k=>Q.find(x=>x.k===k);
+function refresh(k){renderHead();const x=byK(k),el=document.querySelector(`.card[data-card="${k}"]`);if(x&&el)el.outerHTML=card(x);stat()}
+function goPage(d){page+=d;lastScore='';render(true);scrollTo({top:$('#list').offsetTop-80})}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.lv){lv=t.dataset.lv;sj='';tp='';$('#paper').value='';location.hash=lv==='初級'?'junior':'senior';render();return}
+  if('sj' in t.dataset){sj=t.dataset.sj;tp='';$('#paper').value='';render();return}
+  if(t.dataset.tp){tp=tp===t.dataset.tp?'':t.dataset.tp;render();return}
+  if(t.id in F){F[t.id]=!F[t.id];t.setAttribute('aria-pressed',F[t.id]);if(t.id==='fShuf')order=null;render();return}
+  if(t.dataset.o){const x=byK(t.dataset.k);if(isSub(x))return;const L=t.dataset.o,a=st.ans[x.k]||'';
+    let v=x.m?(a.includes(L)?a.replace(L,''):[...a+L].sort().join('')):(a===L?'':L);
+    v?st.ans[x.k]=v:delete st.ans[x.k];save();refresh(x.k);return}
+  if(t.dataset.rev){byK(t.dataset.rev).rev=1;refresh(t.dataset.rev);return}
+  if(t.dataset.clr){const x=byK(t.dataset.clr);delete st.ans[x.k];delete st.sub[x.k];x.rev=0;save();refresh(x.k);return}
+  if(t.dataset.star){const k=t.dataset.star;st.star[k]?delete st.star[k]:st.star[k]=1;save();refresh(k);return}
+  if(t.id==='submit'){const C=cur(),P=C.filter(x=>st.ans[x.k]&&!isSub(x));if(!P.length)return;P.forEach(x=>st.sub[x.k]=1);
+    const ok=P.filter(x=>st.ans[x.k]===x.a).length,un=C.filter(x=>!st.ans[x.k]).length;
+    lastScore=`本次成績：答對 ${ok} / ${P.length} 題（${Math.round(ok/P.length*100)}%）${un?`，另有 ${un} 題未作答`:''}`;
+    save();render(true);return}
+  if(t.id==='prev'&&page>0){goPage(-1);return}
+  if(t.id==='next'){goPage(1);return}
+  if(t.id==='top'){scrollTo({top:0,behavior:'smooth'});return}
+  if(t.id==='exp'){navigator.clipboard.writeText(JSON.stringify(st)).then(()=>sync('ok','進度已複製，可貼到文字檔保存')).catch(()=>sync('warn','無法複製到剪貼簿'));return}
+  if(t.id==='clrv'){cur().forEach(x=>{delete st.ans[x.k];delete st.sub[x.k];x.rev=0});lastScore='';save();render(true)}
+});
+$('#q').addEventListener('input',()=>render());
+$('#src').addEventListener('change',()=>render());
+$('#paper').addEventListener('change',()=>render());
+$('#imp').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const s=JSON.parse(await f.text());if(s.ans){st.ans=Object.assign(st.ans,s.ans);st.sub=Object.assign(st.sub,s.sub||{});st.star=Object.assign(st.star,s.star||{});save();render(true);sync('ok','已匯入進度')}}catch(err){sync('warn','匯入失敗：檔案格式不符')}e.target.value=''});
+function fromHash(){if(location.hash==='#senior')lv='中級';else if(location.hash==='#junior')lv='初級'}
+addEventListener('hashchange',()=>{fromHash();sj='';tp='';render()});
+loadLocal();fromHash();
+fetch('bank.json').then(r=>r.json()).then(P=>{
+  P.forEach(p=>p.qs.forEach((q,i)=>Q.push({k:p.id+':'+i,pid:p.id,lv:p.level,src:p.src,pt:(SRCN[p.src]+'｜'+p.title).slice(0,60),file:p.file,ym:p.yamol,ex:q.ex,exs:q.exs,n:q.n,sj:q.sj,tp:q.tp,q:q.q,o:q.o,a:q.a,g:q.g,m:q.m,img:q.img,dup:q.dup})));
+  render();initDb();
+}).catch(()=>{$('#list').innerHTML='<p class="empty">題庫載入失敗，請重新整理頁面。</p>'});
+}
+</script>
+</body>
+</html>
