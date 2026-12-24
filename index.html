@@ -38,6 +38,7 @@ h1{font:700 clamp(26px,4.4vw,40px)/1.1 "Noto Serif TC",serif;margin:0 0 6px;text
 .trow{display:grid;grid-template-columns:minmax(0,26em) minmax(0,1fr) 9em;gap:10px;align-items:center;width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:6px;border-radius:8px;cursor:pointer;min-height:40px}
 .trow:hover{background:var(--chip)}.trow[aria-pressed=true]{background:var(--redbg)}
 .trow .nm{font-size:14px;line-height:1.35}
+.code{font-weight:700;margin-right:.45em;font-variant-numeric:tabular-nums}
 .track{height:10px;background:var(--chip);border-radius:5px;overflow:hidden;display:flex}
 .track i{display:block;height:100%;background:var(--bar)}.track b{display:block;height:100%;background:var(--red)}
 .trow .ct{font-size:13px;color:var(--mute);text-align:right;white-space:nowrap}
@@ -113,7 +114,7 @@ footer{font-size:13px;color:var(--mute);padding:16px 0 40px}
 <div class="legend"><span>題數</span><span class="r">其中重複出現的題目</span></div>
 </section>
 <div class="filters">
-<input type="search" id="q" placeholder="搜尋題目、選項或詳解，例如 CBAM、範疇三、碳足跡、CPP">
+<input type="search" id="q" placeholder="搜尋題目、選項或詳解，例如CBAM、範疇三、碳足跡、CPP">
 <select id="src" aria-label="來源"><option value="">全部來源</option><option value="official">官方公告試題（已比對官方答案）</option><option value="sample">官方參考樣題</option><option value="other">網友整理題</option></select>
 <select id="paper" aria-label="試卷"></select>
 </div>
@@ -165,6 +166,7 @@ async function initDb(){
     sync('ok','雲端存檔已連線，作答與標記會自動儲存、跨裝置同步');render(true);
   }catch(e){clearTimeout(to);sync('warn','雲端存檔無法使用，進度暫存在本機')}
 }
+const tpH=t=>esc(t).replace(/^(L\d+) /,'<b class="code">$1</b>');
 const inLv=()=>Q.filter(x=>x.lv===lv);
 function base(){return inLv().filter(x=>!sj||x.sj===sj)}
 function filtered(){
@@ -183,7 +185,7 @@ function renderHead(){
   const B=base(),tps=[...new Set(B.map(x=>x.tp))].sort((a,b)=>a.localeCompare(b));
   const mx=Math.max(1,...tps.map(t=>B.filter(x=>x.tp===t).length));
   $('#topics').innerHTML=tps.map(t=>{const A=B.filter(x=>x.tp===t),h=A.filter(x=>x.dup).length,dn=A.filter(isSub).length;
-    return `<button class="trow" data-tp="${esc(t)}" aria-pressed="${tp===t}"><span class="nm">${esc(t)}</span><span class="track"><i style="width:${(A.length-h)/mx*100}%"></i><b style="width:${h/mx*100}%"></b></span><span class="ct">${A.length}題・做過${dn}</span></button>`}).join('');
+    return `<button class="trow" data-tp="${esc(t)}" aria-pressed="${tp===t}"><span class="nm">${tpH(t)}</span><span class="track"><i style="width:${(A.length-h)/mx*100}%"></i><b style="width:${h/mx*100}%"></b></span><span class="ct">${A.length}題・做過${dn}</span></button>`}).join('');
   const ps=[...new Map(B.map(x=>[x.pid,x.pt])).entries()],cur=$('#paper').value;
   $('#paper').innerHTML='<option value="">全部試卷</option>'+ps.map(([id,t])=>`<option value="${esc(id)}" ${id===cur?'selected':''}>${esc(t)}</option>`).join('');
 }
@@ -197,7 +199,7 @@ function card(x){
   else if(show)foot=`正確答案：<span class="ans">${esc(x.a)}</span>${a?`<span>（你選 ${esc(a)}，尚未提交）</span>`:''}`;
   else foot=`${a?`<span class="picked">已選 ${esc(a)}</span>`:''}<button class="reveal" data-rev="${x.k}">看答案</button>`;
   const grp=x.g?`<details class="grp" open><summary>題組情境</summary>${esc(x.g)}</details>`:'';
-  return `<article class="card" data-card="${x.k}"><div class="meta"><span class="tag">${esc(x.sj)}</span><span class="tag">${esc(x.tp)}</span><span class="tag ${x.src==='official'?'off':''}">${esc(x.pt)} 第${x.n}題</span>${x.m?'<span class="tag multi">複選</span>':''}${x.dup?`<span class="tag hot">重複出現 ×${x.dup}</span>`:''}${x.img?'<span class="tag img">附原題圖（官方PDF）</span>':''}<button class="star" data-star="${x.k}" aria-pressed="${!!st.star[x.k]}" aria-label="標記">${st.star[x.k]?'★':'☆'}</button></div>
+  return `<article class="card" data-card="${x.k}"><div class="meta"><span class="tag">${esc(x.sj)}</span><span class="tag">${tpH(x.tp)}</span><span class="tag ${x.src==='official'?'off':''}">${esc(x.pt)} 第${x.n}題</span>${x.m?'<span class="tag multi">複選</span>':''}${x.dup?`<span class="tag hot">重複出現 ×${x.dup}</span>`:''}${x.img?'<span class="tag img">附原題圖（官方PDF）</span>':''}<button class="star" data-star="${x.k}" aria-pressed="${!!st.star[x.k]}" aria-label="標記">${st.star[x.k]?'★':'☆'}</button></div>
   ${grp}<div class="q"><span class="qno">${R.indexOf(x)+1}.</span> ${esc(x.q)}</div>${(x.img||[]).map(s=>`<img class="qimg" src="${esc(s)}" alt="原題附圖" loading="lazy">`).join('')}
   <div class="opts">${opts}</div><div class="foot">${foot}${x.ym?`<a href="https://yamol.tw/exam/${esc(x.pid)}" target="_blank" rel="noopener">阿摩原試卷</a>`:''}${x.file?`<a href="${OFF}${encodeURIComponent(x.file)}" target="_blank" rel="noopener">官方PDF</a>`:''}</div>
   ${show&&x.ex?`<div class="exp"><b>${esc(x.exs||'詳解')}</b>${esc(x.ex)}</div>`:''}
